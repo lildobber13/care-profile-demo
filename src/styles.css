@@ -30,6 +30,8 @@
  */
 
 @theme inline {
+  --font-sans: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -57,6 +59,23 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-gold: var(--gold);
+  --color-gold-border: var(--gold-border);
+  --color-gold-rule: var(--gold-rule);
+  --color-gold-button: var(--gold-button);
+  --color-gold-button-foreground: var(--gold-button-foreground);
+  --color-notice-bg: var(--notice-bg);
+  --color-notice-border: var(--notice-border);
+  --color-notice-foreground: var(--notice-foreground);
+  --color-allergy-bg: var(--allergy-bg);
+  --color-allergy-border: var(--allergy-border);
+  --color-allergy-title: var(--allergy-title);
+  --color-allergy-chip-bg: var(--allergy-chip-bg);
+  --color-allergy-chip-border: var(--allergy-chip-border);
+  --color-allergy-chip-foreground: var(--allergy-chip-foreground);
+  --color-tile: var(--tile);
+  --color-tile-border: var(--tile-border);
+  --color-vital-value: var(--vital-value);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -73,26 +92,48 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  color-scheme: light dark;
+  --radius: 1rem;
+  --background: oklch(0.976 0.007 85);
+  --foreground: oklch(0.175 0.02 255);
+  --card: oklch(0.996 0.003 85);
+  --card-foreground: oklch(0.175 0.02 255);
+  --popover: oklch(0.996 0.003 85);
+  --popover-foreground: oklch(0.175 0.02 255);
+  --primary: oklch(0.585 0.124 86.5);
+  --primary-foreground: oklch(0.996 0.003 85);
+  --secondary: oklch(0.948 0.012 85);
+  --secondary-foreground: oklch(0.175 0.02 255);
+  --muted: oklch(0.948 0.012 85);
+  --muted-foreground: oklch(0.39 0.02 255);
+  --accent: oklch(0.94 0.024 86);
+  --accent-foreground: oklch(0.175 0.02 255);
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: oklch(0.99 0.005 25);
+  --border: oklch(0.84 0.04 86);
+  --input: oklch(0.84 0.04 86);
+  --ring: oklch(0.585 0.124 86.5);
+  /* Watch gold accents: #9A7B1A in light mode */
+  --gold: oklch(0.585 0.124 86.5);
+  --gold-border: oklch(0.585 0.124 86.5 / 42%);
+  --gold-rule: oklch(0.585 0.124 86.5 / 55%);
+  --gold-button: oklch(0.51 0.118 86);
+  --gold-button-foreground: oklch(0.995 0.004 85);
+  /* Yellow demo notice bar */
+  --notice-bg: oklch(0.945 0.095 92);
+  --notice-border: oklch(0.75 0.145 87);
+  --notice-foreground: oklch(0.24 0.045 72);
+  /* Prominent red allergies card */
+  --allergy-bg: oklch(0.962 0.026 22);
+  --allergy-border: oklch(0.55 0.21 25);
+  --allergy-title: oklch(0.45 0.195 25);
+  --allergy-chip-bg: oklch(0.915 0.055 22);
+  --allergy-chip-border: oklch(0.6 0.185 25);
+  --allergy-chip-foreground: oklch(0.32 0.145 25);
+  /* Vitals tiles */
+  --tile: oklch(0.956 0.01 85);
+  --tile-border: oklch(0.585 0.124 86.5 / 24%);
+  --vital-value: oklch(0.16 0.02 255);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -106,6 +147,52 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: oklch(0.13 0.022 255);
+    --foreground: oklch(0.955 0.008 85);
+    --card: oklch(0.175 0.024 255);
+    --card-foreground: oklch(0.955 0.008 85);
+    --popover: oklch(0.175 0.024 255);
+    --popover-foreground: oklch(0.955 0.008 85);
+    --primary: oklch(0.773 0.142 86.5);
+    --primary-foreground: oklch(0.13 0.022 255);
+    --secondary: oklch(0.22 0.024 255);
+    --secondary-foreground: oklch(0.955 0.008 85);
+    --muted: oklch(0.22 0.024 255);
+    --muted-foreground: oklch(0.77 0.016 255);
+    --accent: oklch(0.24 0.03 255);
+    --accent-foreground: oklch(0.955 0.008 85);
+    --destructive: oklch(0.65 0.2 25);
+    --destructive-foreground: oklch(0.98 0.01 25);
+    --border: oklch(0.773 0.142 86.5 / 32%);
+    --input: oklch(0.773 0.142 86.5 / 32%);
+    --ring: oklch(0.773 0.142 86.5);
+    /* Watch gold accents: #D4AF37 in dark mode */
+    --gold: oklch(0.773 0.142 86.5);
+    --gold-border: oklch(0.773 0.142 86.5 / 38%);
+    --gold-rule: oklch(0.773 0.142 86.5 / 45%);
+    --gold-button: oklch(0.773 0.142 86.5);
+    --gold-button-foreground: oklch(0.13 0.022 255);
+    /* Yellow demo notice bar */
+    --notice-bg: oklch(0.26 0.055 86);
+    --notice-border: oklch(0.72 0.145 87);
+    --notice-foreground: oklch(0.95 0.075 92);
+    /* Prominent red allergies card stays red */
+    --allergy-bg: oklch(0.225 0.055 24);
+    --allergy-border: oklch(0.64 0.205 25);
+    --allergy-title: oklch(0.82 0.145 24);
+    --allergy-chip-bg: oklch(0.31 0.085 24);
+    --allergy-chip-border: oklch(0.66 0.19 25);
+    --allergy-chip-foreground: oklch(0.97 0.02 24);
+    /* Vitals tiles with white numbers */
+    --tile: oklch(0.215 0.024 255);
+    --tile-border: oklch(0.773 0.142 86.5 / 22%);
+    --vital-value: oklch(0.995 0 0);
+  }
 }
 
 .dark {
@@ -152,5 +239,32 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@utility care-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+@utility care-section-title {
+  color: var(--color-gold);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-gold-rule);
 }
